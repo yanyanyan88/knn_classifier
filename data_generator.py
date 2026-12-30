@@ -1,4 +1,5 @@
 import numpy as np
+import matplotlib.pyplot as plt
 import math
 
 rng = np.random.default_rng(42) # Seeded for replicability
@@ -89,3 +90,13 @@ for i, label in enumerate(labels):
         X[j + (i * points_per_label)] = np.array([x_coords[j], y_coords[j]])
         Y[j + (i * points_per_label)] = label
         # Array arithmetic because X and Y contains all points_per_label contiguously
+
+# --------- Scatter-plot ---------
+
+fig, ax = plt.subplots(figsize = (7, 7))
+points = ax.scatter(X[:, 0], X[:, 1], c = Y, cmap = "tab10", s = 12)
+ax.legend(*points.legend_elements(), title = "Label", loc = "center left", bbox_to_anchor = (1, 0.5))
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+ax.set_aspect("equal") # same scale on both axes
+fig.savefig("scatter_plot.png", dpi = 150, bbox_inches = "tight")
