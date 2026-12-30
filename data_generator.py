@@ -60,7 +60,7 @@ base_partition_col = int(math.pow(2, exp - 1))
 
 for i, label in enumerate(labels):
     # Debug
-    print("Label:", i, label)
+    # print("Label:", i, label)
 
     # Randomly choose a non-occupied partition that this `label` will be assigned to
     valid_partitions = np.nonzero(partition_array == (-1)) # returns (array([rows]), array([cols]))
@@ -73,7 +73,7 @@ for i, label in enumerate(labels):
     partition_col = valid_partitions[1][nonzero_index]
 
     # Debug
-    print("\tPartition:", partition_row, partition_col, partition_array[partition_row, partition_col])
+    # print("\tPartition:", partition_row, partition_col, partition_array[partition_row, partition_col])
     
     partition_array[partition_row, partition_col] = i # mark occupied by ith `label`
 
@@ -89,8 +89,8 @@ for i, label in enumerate(labels):
     y_high = y_low + cluster_y_range
 
     # Debug
-    print("\tx:", x_low, x_high)
-    print("\ty:", y_low, y_high)
+    # print("\tx:", x_low, x_high)
+    # print("\ty:", y_low, y_high)
 
     # Generate the Central Point,
     # simple midpoint
@@ -105,8 +105,8 @@ for i, label in enumerate(labels):
     y_coords = rng.normal(loc = y_0, size = points_per_label, scale = y_normal_scale)
 
     # Debug
-    print(x_coords[0:10])
-    print(y_coords[0:10])
+    # print(x_coords[0:10])
+    # print(y_coords[0:10])
 
     # Store the ith label's points in the dataset
     X[i * points_per_label : (i + 1) * points_per_label, 0] = x_coords
