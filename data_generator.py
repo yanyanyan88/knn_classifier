@@ -26,7 +26,10 @@ points_per_label = 100
 labels = np.array([0, 1, 2, 3, 4, 5, 6, 7]) # arbitrary
 n_labels = len(labels) # repeatedly used
 X = np.empty(shape = (n_labels * points_per_label, 2)) # all 2D points for the dataset
-Y = np.empty(shape = (n_labels * points_per_label, )) # label for each ith point in X
+Y = np.empty(shape = (n_labels * points_per_label, ), dtype = np.int32) # label for each ith point in X
+# Y is explicitly typed as "np.int32",
+# labels are intended to be whole-number categories,
+# and `np.empty(...)`'s default is "np.float64"
 
 # --------- "Partition Array" ---------
 # The "Partition Array" will be sized 2^(exp) by 2^(exp),
