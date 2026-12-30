@@ -38,38 +38,6 @@ partition_array = np.ones(shape = partition_shape) * (-1)
 base_partition_row = int(math.pow(2, exp - 1)) - 1
 base_partition_col = int(math.pow(2, exp - 1))
 
-# --------- Quadrants ---------
-# The "Partition Array" will be further divided into 4 Quadrants,
-# each Quadrant is sized 2^(exp - 1) by 2^(exp - 1) (natural consequence from size of "Partition Array")
-
-quadrant_side_dim = int(math.pow(2, exp - 1))
-
-# np.arange(low, high) is [low, high)
-quadrant_i_rows = np.arange(0, quadrant_side_dim)
-quadrant_i_cols = np.arange(quadrant_side_dim, 2 * quadrant_side_dim)
-quadrant_ii_rows = np.arange(0, quadrant_side_dim)
-quadrant_ii_cols = np.arange(0, quadrant_side_dim)
-quadrant_iii_rows = np.arange(quadrant_side_dim, 2 * quadrant_side_dim)
-quadrant_iii_cols = np.arange(0, quadrant_side_dim)
-quadrant_iv_rows = np.arange(quadrant_side_dim, 2 * quadrant_side_dim)
-quadrant_iv_cols = np.arange(quadrant_side_dim, 2 * quadrant_side_dim)
-
-# Map of { Quadrant: [[rows], [cols]] },
-# where any combination of row-col is within that Quadrant
-quadrant_map = {
-    1: np.array([quadrant_i_rows, quadrant_i_cols]),
-    2: np.array([quadrant_ii_rows, quadrant_ii_cols]),
-    3: np.array([quadrant_iii_rows, quadrant_iii_cols]),
-    4: np.array([quadrant_iv_rows, quadrant_iv_cols])
-}
-
-# Debug
-# print("Quadrant map:")
-# for i in quadrant_map:
-#     print(i, quadrant_map[i])
-
-# I think this could be written better, but this will be enough, for now
-
 # --------- Generation of Clusters per Label ---------
 
 for i, label in enumerate(labels):
@@ -91,37 +59,9 @@ for i, label in enumerate(labels):
     
     partition_array[partition_row, partition_col] = i # mark occupied by ith `label`
 
-    # Figure out the Quadrant of this partition
-    quadrant = 1
-    for j in quadrant_map:
-        if (
-            partition_row in quadrant_map[j][0]
-            and partition_col in quadrant_map[j][1]
-        ):
-            quadrant = j
-            break
-
-    # Debug
-    print("\tQuadrant:", quadrant)
-
     # Determine the bounds of the Cluster in this partition
-    d_x = abs(partition_col - base_partition_col)
-    d_y = abs(partition_row - base_partition_row)
-
-    # Sign `d_x` and `d_y` based on the Quadrant
-    match quadrant:
-        case 1:
-            d_x = d_x
-            d_y = d_y
-        case 2:
-            d_x = -(d_x)
-            d_y = d_y
-        case 3:
-            d_x = -(d_x)
-            d_y = -(d_y)
-        case 4:
-            d_x = d_x
-            d_y = -(d_y)
+    d_x = partition_col - base_partition_col # directly gives intended signed step, because both the x-axis and column indices grow the same way
+    d_y = base_partition_row - partition_row # must flip to get the intended signed step, because the y-axis and row indices grow opposite ways
 
     # Calculate Cluster bounds from signed `d_x` and `d_y`
     x_low = d_x * cluster_x_range
