@@ -7,6 +7,20 @@ rng = np.random.default_rng(42) # Seeded for replicability
 # Named constants
 cluster_x_range = 100
 cluster_y_range = 100
+
+# "scale" is used in the Normal Distribution using the Central Point,
+# it expands the range of the Normal Distribution
+x_normal_scale = cluster_x_range / 3
+y_normal_scale = cluster_y_range / 3
+# About 99.7% of the generated values land within 3 * scale (on either side) of the Central Point,
+# use that to calculate an appropriate scale for your intended range
+
+# I initially intended to have most points in the Cluster to be within the partition,
+# scale = (cluster_range / 2) / 3,
+# but letting the Normal Distribution overlap,
+# with around `cluster_range` to each side of the Central Point is interesting,
+# scale = cluster_range / 3
+
 points_per_label = 100
 
 labels = np.array([0, 1, 2, 3, 4, 5, 6, 7]) # arbitrary
@@ -75,11 +89,17 @@ for i, label in enumerate(labels):
     print("\tx:", x_low, x_high)
     print("\ty:", y_low, y_high)
 
-    # Generate this `label`'s Cluster of `points_per_label`
-    x_coords = rng.choice(np.linspace(x_low, x_high, 5000), points_per_label, replace = False)
-    y_coords = rng.choice(np.linspace(y_low, y_high, 5000), points_per_label, replace = False)
-    # Is there a way to emulate the Real Coordinate Space,
-    # rather than a linear space of 5000 points?
+    # Generate the Central Point,
+    # simple midpoint
+    x_0 = x_low + ((x_high - x_low) / 2)
+    y_0 = y_low + ((y_high - y_low) / 2)
+
+    # Generate this `label`'s Cluster of `points_per_label`,
+    # makes use of a Normal Distribution around the Central Point,
+    # the farther from the Central Point, the lesser the chance of a value being picked,
+    # the range of values around the Central Point depend on "scale"
+    x_coords = rng.normal(loc = x_0, size = points_per_label, scale = x_normal_scale)
+    y_coords = rng.normal(loc = y_0, size = points_per_label, scale = y_normal_scale)
 
     # Debug
     print(x_coords[0:10])
