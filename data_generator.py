@@ -105,11 +105,11 @@ for i, label in enumerate(labels):
     print(x_coords[0:10])
     print(y_coords[0:10])
 
-    # Store the points in the dataset
-    for j in range(points_per_label):
-        X[j + (i * points_per_label)] = np.array([x_coords[j], y_coords[j]])
-        Y[j + (i * points_per_label)] = label
-        # Array arithmetic because X and Y contains all points_per_label contiguously
+    # Store the ith label's points in the dataset
+    X[i * points_per_label : (i + 1) * points_per_label, 0] = x_coords
+    X[i * points_per_label : (i + 1) * points_per_label, 1] = y_coords
+    Y[i * points_per_label : (i + 1) * points_per_label] = label
+    # Array arithmetic because X and Y contains all points_per_label contiguously
 
 # --------- Scatter-plot ---------
 
