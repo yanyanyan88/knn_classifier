@@ -12,11 +12,11 @@ X_shuffled = X[shuffled_indices, : ]
 Y_shuffled = Y[shuffled_indices]
 
 # Debug
-print("shuffled_indices[0]:", shuffled_indices[0])
-print("X_shuffled[0]:", X_shuffled[0])
-print("Y_shuffled[0]:", Y_shuffled[0])
-print("X[shuffled_indices[0]]:", X[shuffled_indices[0]])
-print("Y[shuffled_indices[0]]:", Y[shuffled_indices[0]])
+# print("shuffled_indices[0]:", shuffled_indices[0])
+# print("X_shuffled[0]:", X_shuffled[0])
+# print("Y_shuffled[0]:", Y_shuffled[0])
+# print("X[shuffled_indices[0]]:", X[shuffled_indices[0]])
+# print("Y[shuffled_indices[0]]:", Y[shuffled_indices[0]])
 
 # Split the data into partitions for-training and for-testing
 train_split = .80
@@ -32,7 +32,7 @@ Y_train = Y_shuffled[0 : train_split_stop]
 Y_test = Y_shuffled[train_split_stop : ]
 
 # Debug
-print("X_train:", X_train.shape, X_train[-1])
-print("X_test:", X_test.shape, X_test[0])
-print("Y_train:", Y_train.shape, Y_train[-1])
-print("Y_test:", Y_test.shape, Y_test[0])
+# print("X_train:", X_train.shape, X_train[-1])
+# print("X_test:", X_test.shape, X_test[0])
+# print("Y_train:", Y_train.shape, Y_train[-1])
+# print("Y_test:", Y_test.shape, Y_test[0])
